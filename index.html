@@ -2,117 +2,204 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#07060d">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akmal Hisyam — Software Engineer</title>
 <meta name="description" content="Akmal Hisyam — software engineer in Malaysia working across backend PHP/MySQL, data reporting and QA. Projects: KawanKecil (Flutter + Supabase), Alcea Inventory (Laravel).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
+  /* Cyberpunk theme: dark base, neon cyan / magenta / violet gradients, grid floor, scanlines. */
   :root {
-    --bg: #fbfaf8;
-    --surface: #ffffff;
-    --text: #1d1d1f;
-    --muted: #5f6368;
-    --line: #e7e4df;
-    --accent: #c2410c;
-    --accent-soft: #fff1e8;
-    --chip: #f3f1ed;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #121212;
-      --surface: #1b1b1c;
-      --text: #ececec;
-      --muted: #a3a3a3;
-      --line: #2c2c2e;
-      --accent: #fb923c;
-      --accent-soft: #2a1c12;
-      --chip: #242426;
-    }
+    --bg: #07060d;
+    --bg-2: #0d0b1a;
+    --surface: rgba(18, 15, 34, 0.72);
+    --text: #e8e6f5;
+    --muted: #9a96b8;
+    --line: rgba(140, 120, 255, 0.18);
+    --cyan: #22d3ee;
+    --magenta: #f0379b;
+    --violet: #8b5cf6;
+    --yellow: #facc15;
+    --accent: var(--cyan);
+    --chip: rgba(34, 211, 238, 0.07);
+    --grad: linear-gradient(100deg, var(--cyan) 0%, var(--violet) 50%, var(--magenta) 100%);
+    --glow-cyan: 0 0 18px rgba(34, 211, 238, 0.35);
+    --glow-magenta: 0 0 22px rgba(240, 55, 155, 0.35);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
     color: var(--text);
-    font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(240, 55, 155, 0.22), transparent 60%),
+      radial-gradient(800px 600px at -10% 20%, rgba(34, 211, 238, 0.16), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(139, 92, 246, 0.20), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    min-height: 100vh;
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  /* Perspective grid that fades out towards the top */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(139, 92, 246, 0.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139, 92, 246, 0.10) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 70%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 70%);
+  }
+  /* Faint CRT scanlines over everything */
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+  }
+  ::selection { background: var(--magenta); color: #fff; }
+  a { color: var(--cyan); text-decoration: none; transition: color .2s, text-shadow .2s; }
+  a:hover { color: #fff; text-shadow: var(--glow-cyan); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
 
   nav {
     position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
+    background: rgba(7, 6, 13, 0.72);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    border-image: var(--grad) 1;
   }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-  nav .brand { font-weight: 700; color: var(--text); }
-  nav .links { display: flex; gap: 18px; font-size: 14px; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  nav .brand {
+    font: 700 17px "Chakra Petch", Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  nav .brand:hover { text-shadow: none; filter: drop-shadow(0 0 8px rgba(34, 211, 238, .6)); }
+  nav .links { display: flex; gap: 22px; font: 500 13px "JetBrains Mono", monospace; }
   nav .links a { color: var(--muted); }
+  nav .links a::before { content: "/"; color: var(--magenta); margin-right: 2px; }
+  nav .links a:hover { color: var(--cyan); }
 
-  header { padding: 72px 0 40px; }
-  .eyebrow { font: 500 13px "JetBrains Mono", monospace; color: var(--accent); letter-spacing: .02em; }
-  h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.1; margin: 10px 0 14px; letter-spacing: -0.02em; }
-  .lead { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0; }
-  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  header { padding: 92px 0 56px; position: relative; }
+  .eyebrow {
+    display: inline-block; font: 500 13px "JetBrains Mono", monospace; color: var(--cyan);
+    letter-spacing: .03em; padding: 4px 10px; border: 1px solid rgba(34, 211, 238, .35);
+    background: rgba(34, 211, 238, .06); border-radius: 4px;
+  }
+  .eyebrow::before { content: "> "; color: var(--magenta); }
+  .eyebrow::after { content: "_"; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  h1 {
+    font: 700 clamp(34px, 6.4vw, 58px)/1.06 "Chakra Petch", Inter, sans-serif;
+    margin: 18px 0 18px; letter-spacing: -0.01em; text-transform: uppercase;
+  }
+  .grad {
+    background: var(--grad); background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shift 6s linear infinite;
+    filter: drop-shadow(0 0 14px rgba(240, 55, 155, .25));
+  }
+  @keyframes shift { to { background-position: 200% center; } }
+  .lead { font-size: 18px; color: var(--muted); max-width: 660px; margin: 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
   .btn {
-    display: inline-block; padding: 10px 16px; border-radius: 10px;
-    border: 1px solid var(--line); background: var(--surface); color: var(--text);
-    font-weight: 600; font-size: 14px;
+    display: inline-block; padding: 10px 18px; border-radius: 6px;
+    border: 1px solid var(--line); background: rgba(18, 15, 34, .8); color: var(--text);
+    font: 600 14px "Chakra Petch", Inter, sans-serif; letter-spacing: .03em;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: transform .15s, box-shadow .2s, border-color .2s, color .2s;
   }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn:hover { text-decoration: none; filter: brightness(0.97); }
+  .btn:hover { text-decoration: none; color: #fff; border-color: var(--cyan); box-shadow: var(--glow-cyan); transform: translateY(-1px); text-shadow: none; }
+  .btn.primary { background: var(--grad); border: 0; color: #0a0814; }
+  .btn.primary:hover { color: #0a0814; box-shadow: var(--glow-magenta); filter: brightness(1.1); }
 
-  section { padding: 40px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 22px; margin: 0 0 20px; letter-spacing: -0.01em; }
+  main { counter-reset: sec; }
+  section { padding: 52px 0; position: relative; }
+  section::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(139, 92, 246, .5), rgba(34, 211, 238, .5), transparent);
+  }
+  h2 {
+    font: 700 24px "Chakra Petch", Inter, sans-serif; margin: 0 0 24px; letter-spacing: .04em;
+    text-transform: uppercase; counter-increment: sec;
+  }
+  main h2::before {
+    content: "// 0" counter(sec) " "; font: 500 14px "JetBrains Mono", monospace; color: var(--magenta);
+    vertical-align: middle; margin-right: 6px;
+  }
 
-  .tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px;
+    backdrop-filter: blur(6px); transition: transform .2s, border-color .2s, box-shadow .2s;
   }
-  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card::after {
+    content: ""; position: absolute; left: 16px; right: 16px; top: -1px; height: 2px; border-radius: 2px;
+    background: var(--grad); opacity: .7;
+  }
+  .card:hover { transform: translateY(-3px); border-color: rgba(34, 211, 238, .45); box-shadow: 0 10px 30px -12px rgba(34, 211, 238, .45); }
+  .card h3 { margin: 0 0 8px; font: 600 17px "Chakra Petch", Inter, sans-serif; letter-spacing: .02em; }
+  .tracks .card h3 { color: var(--cyan); }
+  .tracks .card:nth-child(2) h3 { color: #b69cff; }
+  .tracks .card:nth-child(3) h3 { color: var(--magenta); }
   .card p { margin: 0; color: var(--muted); font-size: 14px; }
 
-  .job { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 14px 0; }
-  .job + .job { border-top: 1px dashed var(--line); }
-  .job .when { color: var(--muted); font-size: 14px; }
-  .job h3 { margin: 0; font-size: 16px; }
+  .job { display: grid; grid-template-columns: 170px 1fr; gap: 18px; padding: 18px 0 18px 18px; border-left: 2px solid rgba(139, 92, 246, .35); position: relative; }
+  .job::before {
+    content: ""; position: absolute; left: -6px; top: 24px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--cyan); box-shadow: var(--glow-cyan);
+  }
+  .job + .job::before { background: var(--magenta); box-shadow: var(--glow-magenta); }
+  .job .when { color: var(--cyan); font: 500 13px "JetBrains Mono", monospace; padding-top: 2px; }
+  .job h3 { margin: 0; font: 600 18px "Chakra Petch", Inter, sans-serif; }
   .job .org { color: var(--muted); font-size: 14px; margin-bottom: 6px; }
-  .job ul { margin: 6px 0 0; padding-left: 18px; }
-  .job li { margin: 3px 0; font-size: 15px; }
+  .job ul { margin: 8px 0 0; padding-left: 0; list-style: none; }
+  .job li { margin: 5px 0; font-size: 15px; padding-left: 18px; position: relative; }
+  .job li::before { content: "▸"; position: absolute; left: 0; color: var(--magenta); }
 
-  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .project { display: flex; flex-direction: column; gap: 10px; }
   .shot {
-    aspect-ratio: 16 / 9; border-radius: 10px; background: var(--chip);
-    border: 1px dashed var(--line); display: grid; place-items: center;
-    color: var(--muted); font-size: 13px; overflow: hidden;
+    aspect-ratio: 16 / 9; border-radius: 8px; background: rgba(139, 92, 246, .08);
+    border: 1px dashed rgba(139, 92, 246, .4); display: grid; place-items: center;
+    color: var(--muted); font: 500 12px "JetBrains Mono", monospace; overflow: hidden;
   }
-  .shot img { width: 100%; height: 100%; object-fit: cover; }
-  .project .meta { font: 500 12px "JetBrains Mono", monospace; color: var(--accent); }
-  .project .links { display: flex; gap: 14px; font-size: 14px; margin-top: auto; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .project:hover .shot img { transform: scale(1.03); }
+  .project .meta { font: 500 12px "JetBrains Mono", monospace; color: var(--yellow); }
+  .project .links { display: flex; gap: 16px; font: 500 13px "JetBrains Mono", monospace; margin-top: auto; }
+  .project .links a::after { content: " ↗"; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
-  .skill-group + .skill-group { margin-top: 14px; }
-  .skill-group h3 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .04em; }
+  .chip {
+    background: var(--chip); border: 1px solid rgba(34, 211, 238, .28); border-radius: 4px;
+    padding: 4px 12px; font: 500 13px "JetBrains Mono", monospace; color: #c9f6ff; transition: all .2s;
+  }
+  .chip:hover { border-color: var(--magenta); color: #fff; box-shadow: var(--glow-magenta); }
+  .skill-group + .skill-group { margin-top: 18px; }
+  .skill-group h3 { font: 600 12px "JetBrains Mono", monospace; color: var(--muted); margin: 0 0 10px; text-transform: uppercase; letter-spacing: .12em; }
 
+  .edu div { padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
   .edu div + div { margin-top: 10px; }
-  .edu strong { display: block; }
-  .edu span { color: var(--muted); font-size: 14px; }
+  .edu strong { display: block; font-family: "Chakra Petch", Inter, sans-serif; font-weight: 600; }
+  .edu span { color: var(--cyan); font: 500 13px "JetBrains Mono", monospace; }
 
-  footer { padding: 40px 0 60px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-  .contact { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 20px; }
+  footer { padding: 52px 0 64px; color: var(--muted); font-size: 14px; position: relative; }
+  footer::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--grad); opacity: .6;
+  }
+  footer h2 { margin-bottom: 10px; }
+  footer h2 .grad { filter: none; }
+  .contact { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 24px; }
 
   @media (max-width: 720px) {
     .tracks, .projects { grid-template-columns: 1fr; }
     .job { grid-template-columns: 1fr; gap: 4px; }
     nav .links { display: none; }
-    header { padding-top: 48px; }
+    header { padding-top: 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
@@ -134,7 +221,7 @@
 
   <header>
     <div class="eyebrow">Software Engineer · Kuala Lumpur, Malaysia · Open to remote</div>
-    <h1>I build and verify the systems behind the numbers.</h1>
+    <h1>I build and verify the <span class="grad">systems behind the numbers.</span></h1>
     <p class="lead">
       Backend developer on a university-wide finance and asset system: PHP, MySQL stored procedures,
       REST integrations through Mirth Connect, and the PDF/Excel reporting that finance and audit teams rely on.
@@ -267,7 +354,7 @@
 
 <footer id="contact">
   <div class="wrap">
-    <h2 style="color: var(--text)">Contact</h2>
+    <h2>Let's <span class="grad">connect</span></h2>
     <p>Open to remote and hybrid roles in backend development, data analysis and QA.</p>
     <div class="contact">
       <a class="btn primary" href="mailto:akmalhisyam97@gmail.com">akmalhisyam97@gmail.com</a>
